@@ -1,0 +1,74 @@
+body {
+	background: rgb(50, 35, 54);
+    color: rgb(211, 183, 231);
+}
+
+.passage {
+    border: 1px solid rgb(217, 207, 240);
+}
+
+#ui-bar {
+	display: none;
+}
+
+.bordered-text {
+    border: 2px solid rgb(51, 47, 53);
+    padding: 10px;
+	border-radius: 8px;
+}
+
+/* - --  - - Monster QTE ui - - --  -   */
+
+.qte-arena {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 260px;
+    margin: 25px auto;
+
+    border: 2px dashed #888;
+    border-radius: 12px;
+    background: rgba(100, 100, 100, 0.08);
+}
+
+.qte-target {
+    position: absolute;
+}
+
+/* button positions */
+
+.qte-position-1 {
+    top: 8%;
+    left: 8%;
+}
+.qte-position-2 {
+    top: 8%;
+    right: 8%;
+}
+
+.qte-position-3 {
+    bottom: 8%;
+    left: 8%;
+}
+
+.qte-position-4 {
+    bottom: 8%;
+    right: 8%;
+}
+.qte-target.qte-large button {
+    min-width: 120px;
+    min-height: 65px;
+    font-size: 20px;
+}
+
+.qte-target.qte-medium button {
+    min-width: 95px;
+    min-height: 52px;
+    font-size: 16px;
+}
+
+.qte-target.qte-small button {
+    min-width: 70px;
+    min-height: 40px;
+    font-size: 13px;
+}

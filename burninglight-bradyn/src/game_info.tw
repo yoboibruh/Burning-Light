@@ -1,0 +1,92 @@
+:: StoryData
+{
+"ifid": "1F012455-6A83-4CCB-BCB1-49B9D77D4E03",
+"format": "SugarCube",
+"format-version": "2.37.3",
+"start": "Start"
+}
+
+:: StoryTitle
+Burning Light
+
+:: StoryInit
+
+/* - - -- - - -- - - - - -- - -- - - -- -- - - - Game loop mechanic - - -- - -- - - -- - -- - - -- -- - - - -- - - -  */
+<<set $loop to 0>>
+/* Time limit/Burning Light mechanic*/
+<<set $flame to 65>>
+
+/* Warmth item mechmanic from saving/finding lost souls */
+<<set $warmth to 0>>
+
+/* Labyrinth conditions */
+/* enraged makes QTE harder*/
+<<set $enraged to false>>
+<<set $rageTriggeredthisLoop to false>>
+
+/* prevent repeated chases in same loop */
+<<set $chaseOccurredThisLoop to false>>
+
+/* room occurances and gaining warmth in them */
+<<set $hasReadSign to false>>
+
+/* has seen the body in a run */
+<<set $hasVisitedBody to false>>
+
+/* -- -- - - - - - - - - -  - - guarenteed events - - - - - - - - - - - - - -- - - -- - - - -- */
+/* guarenteed encounter; fading beacon*/
+<<set $beaconEncountered to false>>
+
+/* guarenteed ecounter; broken gate */
+<<set $gateEncountered to false>>
+
+/* guarenteed ecounter; monster frenzy */
+<<set $monsterfrenzyEncountered to false>>
+<<set $frenzyActive to false>>
+<<set $frenzyStage to 0>>
+
+
+/* ---------- - - -- -- -- ---  -- - -  --  - --  - - inventory and items -- - -   --  --- -  -- - -  - ---  --  - --  - -- - -- - */
+/* helps a lost body rememebr OR makes QTE slower and easier to react to*/
+<<set $hasEmber to false>>
+
+/* used to help a lost body remember OR instantly clear Monsterchase */
+<<set $hasGlassShard to false>>
+
+/* helps a lost body remember OR removes enraged condition*/
+<<set $hasClock to false>>
+
+/* Unlocks an ending if used */
+<<set $hasIgniter to false>>
+
+/* prevent item repeats after giving to the body*/
+<<set $emberCollected to false>>
+<<set $glassShardCollected to false>>
+<<set $clockCollected to false>>
+
+/* ember usage; permanent QTE upgrade ; for ending */
+<<set $emberUsed to false>>
+<<set $qteTimeBonus to 0>>
+
+/* glass shard usage; free escape from creature ; for ending */
+<<set $glassShardUsed to false>>
+
+/* clock usage; removes enraged condition one time ; for ending */
+<<set $clockUsed to false>>
+
+/* Igniter */
+<<set $igniterCollected to false>>
+<<set $igniterUsed to false>>
+
+/*  -- - - - - - - - - - - - - - - -- - -- - - - - - Lost Body - - -- - - - - - - - - - - - - - - - -- - - - - -- -  */
+/* encounter progress */
+<<set $bodyHelped to false>>
+
+/* items the lost body retains */
+<<set $bodyHasEmber to false>>
+<<set $bodyHasGlassShard to false>>
+<<set $bodyHasClock to false>>
+<<set $bodyHasIgniter to false>>
+
+/* Total items given to body */
+<<set $bodyItemCount to 0>>

@@ -1,0 +1,1790 @@
+:: Start
+<img src="media/burninghead.png" alt="You">
+You awaken in The Labyrinth.
+
+A flame appears above your head.
+
+You don't know how you arrived here.
+
+Your flame will soon expire, and there is no escape in sight.
+
+Where do you begin?
+
+[[Begin wandering|Crossroads]]
+
+/* - - - - - - -- - - - Crossroads or Room Access - -- - - - - - - - -  */
+:: Crossroads
+''Loops completed: '' $loop
+
+''Loops before the flame's expire:'' $flame
+
+<<if $warmth > 0 >>
+''Warmth:'' $warmth
+<</if>>
+
+''Inventory''
+<<if $hasEmber is false && $hasGlassShard is false && $hasClock is false && $hasIgniter is false>>
+You have nothing.
+<</if>>
+<<if $hasEmber is true>>
+You have an Ember. You feel, when the time is right, it could make you permanently faster.
+<</if>>
+<<if $hasGlassShard is true>>
+You have a Glass Shard. You feel, when the time is right, it could help you escape from something.
+<</if>>
+<<if $hasClock is true>>
+You have a pocket watch. You feel, when the time is right, it could undo a certain condition.
+<</if>>
+<<if $hasIgniter is true>>
+You have the Igniter. You feel, when the time is right, it can cure your flame's withering.
+<</if>>
+
+<<set $crossroadsDialogue to random(1, 3)>>
+<<if $crossroadsDialogue == 1>>
+You find yourself wandering through The Labyrinth.
+
+Everything is seemingly endless as the pathways stretch into the darkness.
+
+You feel your flame slowly fading away.
+
+What will you decide to do?
+<</if>>
+<<if $crossroadsDialogue == 2>>
+You find yourself wandering through The Labyrinth.
+
+Darkness devours everywhere you look, except for the small area underneath you your flame illuminates.
+
+You question if there is even an exit as your flame slowly fades away.
+
+You have to carry on.
+
+What will you decide to do?
+<</if>>
+<<if $crossroadsDialogue == 3>>
+You find yourself wandering through The Labyrinth.
+
+As the shadows endlessly grow in the hallways
+
+You feel as if your hope is slowly fading away in the complexity that is the Labyrinth.
+
+You have to carry on.
+
+What will you decide to do?
+<</if>>
+<<if $flame <= 0>>
+    [[The flame fades away.|EndingCheck]]
+
+<<else>>
+
+    [[Explore|Room]]
+
+    <<if $loop >= 4>>
+        [[Enter the Hollowed Room|HollowedRoom]]
+    <</if>>
+
+    <<if $loop >= 19>>
+        [[Enter the Chamber|Chamber]]
+    <</if>>
+
+    <<if $loop >= 26>>
+        [[Enter the Reflections|Reflections]]
+    <</if>>
+
+    <<if $loop >= 42>>
+        [[Enter the Ticking|Ticking]]
+    <</if>>
+
+    <<if $loop >= 57>>
+    [[Enter the Forgotten Workshop|ForgottenRoom]]
+    <</if>>
+    
+<</if>>
+
+:: LoopStart
+<<set $loop to $loop + 1>>
+<<set $flame to $flame - 1>>
+
+<<set $enraged to false>>
+<<set $rageTriggeredthisLoop to false>>
+
+<<set $chaseOccurredThisLoop to false>>
+
+
+:: Room
+<<include "LoopStart">>
+
+You venture deeper into the darkness, using your flame as a dim light into the unknown.
+
+<<set $roll to random(1, 22)>>
+
+<<if $roll == 1>>
+
+You notice a faint light flickering in the darkness.
+
+A small, lost flame appears trapped among the ruins.
+
+It seems unable to find its way.
+
+You feel you should help it.
+
+[[Help the lost flame|HelpLostSpirit]]
+
+[[Leave it behind|LoopEnd]]
+
+<<elseif $roll == 2>>
+
+You thought you heard something behind you.
+
+Perhaps it was just you.
+
+...
+
+Will this nightmare end?
+
+You just want to live, or at least feel that there is more to this journey.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 3>>
+
+The walls shift around you.
+
+You feel uneasy.
+
+Will this nightmare end?
+
+You just want to live, or at least feel that there is more to this journey than just an endless maze.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 4>>
+
+You find an abandoned corridor.
+
+It seems there has been acitvity in the room.
+
+Is someone else in here?
+
+You feel isolated.
+
+And it feels difficult to stay determined.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 5>>
+
+As you continue to travel, you see a sign.
+
+Read it?
+
+[[Read the Sign|Sign]]
+
+[[Move on|LoopEnd]]
+
+<<elseif $roll == 6>>
+
+In the darkness, you briefly spot a shadow moving away from you.
+
+You try and catch up to it, but it seems to have gotten away.
+
+You feel isolated.
+
+And it feels difficult to stay determined.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 7>>
+
+As you move through the Labyrinth
+
+You grow slightly weary
+
+How much longer will you have to keep wandering through this place?
+
+It feels like you were placed here for a reason.
+
+But at the same time,
+
+It feels difficult to stay determined.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 8>>
+
+As you move through the Labyrinth
+
+You remain hopeful, hopeful for a cure.
+
+It feels like you were placed here for a reason.
+
+But at the same time,
+
+It feels so difficult to stay determined.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 9>>
+
+As you continue through the Labyrinth
+
+You thought you heard yelling and screaming
+
+It feels like you are wondering through memories, or maybe possibilites?
+
+What is this place?
+
+A hope for a cure, or a nightmare, you quietly thought to yourself.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 10>>
+
+As you continue through the Labyrinth
+
+You thought you heard someone crying.
+
+You feel sad.
+
+What is this place?
+
+Is it memories, or maybe possibilites?
+
+You decided to move on.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 11>>
+
+As you continue through the Labyrinth
+
+You thought you heard cheering
+
+It feels like you are wondering through memories, or maybe possibilites?
+
+What is this place?
+
+A hope for a cure, or a nightmare, you quietly thought to yourself.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 12>>
+
+As you journey through the Labyrinth
+
+You question what the solution to your flame could possibly be
+
+Something to rekindle your flame?
+
+Maybe something that will help you escape?
+
+It feels unlikely you will find it in here, but you still remain hopeful.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 13>>
+
+As you wonder through the Labyrinth,
+
+You thought you heard music playing from the other side of the wall.
+
+It sounded nice.
+
+You wonder if you could hear it again if you somehow escaped.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 14>>
+
+As you journey through the Labyrinth
+
+You feel as if the rooms had gotten colder.
+
+...
+
+Will this nightmare end?
+
+You just want to live, or at least feel that there is more to this journey than just an endless maze.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 15>>
+<<set $flame to $flame + 1>>
+
+As you wander throughout the Labyrinth
+
+You notice a small flame that seems to ressemble... food?
+
+You picked up it up and threw it into your flame
+
+''You gained 1 Flame.''
+
+...
+
+You decided to move on.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 16>>
+
+As you loop through the rooms
+
+Everything feels the exact same as it was before
+
+You feel like you are going nowhere and that everything is starting to feel pointless
+
+but at the same time,
+
+you have a feeling there is something more important than reaching an exit
+
+You feel as if you need to acheive something.
+
+Something significant to you.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 17>>
+<<set $flame to $flame + 2>>
+
+As you wonder through the rooms
+
+You find what seems to be a small workshop
+
+Most importantly, you find a lit candle and drop it into your flame immediately
+
+That feels nice as the flame of the candle joins what is left of your life.
+
+''You gained 2 Flame''
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 18>>
+
+As you journey through the Labyrinth 
+
+You become surrounded by sudden darkness
+
+Darkness so dark, your flame is obscured 
+
+...
+
+You cannot see anything.
+
+...
+
+Remaining still, the darkness slowly begins to fade away as your flame begins to permeate through it.
+
+You feel uneasy knowing the darkness can take over after your flame fades away
+
+You have to find a solution.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 19>>
+
+You thought about what you would do if you escaped from the Labyrinth
+
+You believe you would find peace, peace in a place that lacks a darkness that stretches into the endless nothing.
+
+You believe you would find happiness, happiness knowing there lies new opportunties beyond wandering in the Labyrinth.
+
+...
+
+Yet you find it odd how you feel there is something in the Labyrinth that yearns for your presence
+
+An overwhelming presenece that beckons for a savior
+
+...
+
+Why are you here exactly?
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 20>>
+
+As you journey through the Labyrinth
+
+You thought about how short your time here might be
+
+That you began a life with so little flame left
+
+Why could it have not been a longer time?
+
+You thought this was unfair, but you did not feel frustrated with this truth 
+
+Perhaps there is something more important than saving yourself
+
+Or maybe you tell yourself that to cope with the possibility that there is no cure
+
+You ponder this for a while, and decide it would be best to move on.
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 21>>
+
+As you journey through the Labyrinth
+
+You question whether you are dreaming or not
+
+You wonder if any of the choices you make here really matter or not
+
+...
+
+Maybe, at least to yourself, they do.
+
+Why else would you be here?
+
+[[Continue|LoopEnd]]
+
+<<elseif $roll == 22>>
+<<set $flame to $flame + 1>>
+
+As you journey through the Labyrinth
+
+You finding a resting place in a small room
+
+You sit down and restore some flame while pondering your actions
+
+''You gained 1 Flame''
+
+[[Continue|LoopEnd]]
+
+<</if>>
+
+/*  - -- -- - - - -  - - -beacon encounter - - -  -- --  - - - - - - */
+:: FadingBeacon
+
+You come across a broken beacon.
+
+Several spirits are gathered around it.
+
+The beacon appears to be their only source of guidance through the Labyrinth.
+
+Its light is fading.
+
+You realize you could share some of your own flame to restore it.
+
+Rekindling the beacon would reduce your chances at finding an exit.
+
+Howver, you could also take the remaining fuel from the beacon
+
+Taking it would temporarily strengthen your own flame instead.
+
+What will you do?
+
+''Current Flame count:'' $flame
+
+<<if $flame > 2>>
+[[Give 2 Flame to restore the beacon|RestoreBeacon]]
+<</if>>
+[[Take the fuel and gain 4 Flame|TakeBeaconFuel]]
+
+:: RestoreBeacon
+
+<<set $flame to $flame - 2>>
+<<set $warmth to $warmth + 2>>
+
+You share some of your flame with the beacon.
+
+It begins glowing brightly.
+
+The small flames gather around its light.
+
+They finally have a way forward.
+
+You feel a comforting warmth.
+
+''You lost 2 Flame''
+
+''You gained 2 Warmth''
+
+...
+
+You feel like this choice was significant.
+
+[[Continue|LoopEnd]]
+
+:: TakeBeaconFuel
+
+<<set $flame to $flame + 4>>
+
+You collect the remaining fuel.
+
+Your flame grows brighter.
+
+Behind you, the beacon continues to flicker.
+
+You leave the small flames behind.
+
+You feel sad for them
+
+but you know what you must do.
+
+''You gained 4 Flame.''
+
+[[Continue|LoopEnd]]
+
+/*  - -- -- - - - -  - - - broken gate encounter - - -  -- --  - - - - - - */
+
+:: BrokenGate
+
+Following the origin of the sound
+
+You find yourself in front of a massive gate.
+
+Its withered structure is barely standing.
+
+Beyond the gate, you see several small flames endlessly wandering.
+
+They seem to be unable to find their way through the Labyrinth.
+
+You see that there is a mechanism that could open the gate
+
+However, activating it would require some of your own flame.
+
+Repairing the gate would reduce your chances at finding an exit.
+
+If repaired, the gate might create a safer route through the Labyrinth.
+
+What will you do?
+
+''Current Flame count:'' $flame
+
+
+<<if $flame > 2>>
+[[Spend 3 Flame to repair the gate|RepairGate]]
+<</if>>
+[[Leave the gate behind|LeaveGate]]
+
+:: RepairGate
+
+<<set $flame to Math.max(0, $flame - 3)>>
+<<set $warmth to $warmth + 2>>
+
+Appraoching the damaged mechanism, you use some of your flame to repair it
+
+...
+
+The gate slowly opens.
+
+The small flames begin passing through.
+
+Then in a mattter of seconds, they all disappear into the darkness behind you.
+
+...
+
+You feel a strange warmth.
+
+You feel you made the right decision to free them.
+
+''You lost 3 Flame''
+
+''You gained 2 Warmth''
+
+[[Continue|LoopEnd]]
+
+:: LeaveGate
+
+You decide to leave.
+
+Your flame is already growing weaker.
+
+You know what has to be done.
+
+You continue onward.
+
+The sound of the broken gate fades away as you traverse back into the darkness.
+
+[[Continue|LoopEnd]]
+
+/*  - -- -- - - - -  - - - monster frenzy encounter - - -  -- --  - - - - - - */
+::MonsterFrenzy
+
+As you follow the trail of light
+
+Before you lies two creatrues, seemingly distracted by a bright flame
+
+The creatures seem obsessed with the bright flame as they surround it.
+
+You thought about this for a brief moment, but quickly shook the feeling away.
+
+Regardless, you thought to yourself how the absorbing this flame could restore a great deal of your own flame.
+
+The creatures spread throughout the corridor in a way that it is still possible to outmaneuver them.
+
+If you attempt this risky feat, you could quickly absorb the flame and leave unscathed.
+
+What will you do?
+
+''Current Flame count:'' $flame
+
+[[Attempt to outrun the creatures and gain 10 Flame if successful|EngageMonsterFrenzy]]
+
+[[Play it safe and leave|LeaveMonsterFrenzy]]
+
+::EngageMonsterFrenzy
+<<set $frenzyActive to true>>
+<<set $frenzyStage to 1>>
+<<set $chaseOccurredThisLoop to true>>
+<<set $enraged to true>>
+<<set $rageTriggeredthisLoop to true>>
+
+You decide to pursue the bright flame
+
+You quickly dart into the corridor, running toward the flame.
+
+The first creature notices you
+
+It becomes Enraged and immediately starts to chase you.
+
+There is no turning back now.
+
+[[Run|BeginChase]]
+
+:: FrenzySecondMonster
+<<set $frenzyStage to 2>>
+<<set $enraged to true>>
+<<set $rageTriggeredthisLoop to true>>
+
+You escape the first creature.
+
+However, you see another creature had noticed you as you approach the bright flame.
+
+It becomes Enraged.
+
+Just keep running...
+
+The bright flame is within your grasp.
+
+[[Run|BeginChase]]
+
+
+:: LeaveMonsterFrenzy
+
+<<set $chaseOccurredThisLoop to true>>
+
+You thought it would be best to play it safe
+
+Besides, you do not know what would happen to if you had gotten caught.
+
+You turn away from the creatures and continue through the Labyrinth.
+
+The bright flame slowly fades away behind you as you make your exit.
+
+[[Continue|LoopEnd]]
+
+
+
+/*  -- - - - - - - - - - - - -- Random Room Encoutners - - - - - - - - -- - - - */
+::Sign
+
+''In this life, it is better to stay true to others than it is to shroud yourself in an inferno of great amibiton.''
+
+<<if !$hasReadSign && $bodyItemCount >= 1>>
+    Reading this, you feel a strange warmth grow within you.
+    ''You gained 1 Warmth''
+    <<set $warmth to $warmth + 1>>
+    You feel should keep following this advice.
+    <<set $hasReadSign to true>>
+<</if>>
+
+<<if $hasReadSign is false && $bodyItemCount == 0 >>
+You feel as if you should return here after you follow the advice
+<</if>>
+
+[[Continue|LoopEnd]]
+
+:: HelpLostSpirit
+
+<<set $flame to Math.max(0, $flame - 1)>>
+<<set $warmth to $warmth + 1>>
+
+You approach what seems to be a transulent spirit.
+
+You power your own flame to guide it through the dark.
+
+The spirit slowly begins moving on its own.
+
+Eventually, it disappears into the darkness.
+
+For a brief moment, you feel a strange warmth.
+
+However, you lost some flame while guiding it.
+
+''You lost 1 Flame''
+
+''You gained 1 Warmth''
+
+[[Continue|LoopEnd]]
+
+
+/* - -- --  -- -- - - -- - - -- -  -- - - - - -- - - - monster chase  - --  - --  -- - - - - --- - - -- - - - - -- - --  --- - - - */
+
+:: MonsterChase
+
+/* enraged random condition */
+<<if !$rageTriggeredthisLoop && random(1, 3) == 1>>
+    <<set $enraged to true>>
+    <<set $rageTriggeredthisLoop to true>>
+<</if>>
+<img src="media/thecreature.png" alt="Creature">
+You turn around and see a long hand
+
+You cannot tell what this thing is, 
+
+but you know if you do not stop running...
+
+only the worst could happen.
+
+<<if $enraged>>
+
+The creature is Enraged.
+
+Its footsteps become faster and more frequent
+
+You feel that escaping it will be difficult.
+
+<</if>>
+
+/* Clock item ability */
+
+<<if $enraged && $hasClock>>
+
+The ticking of the pocket watch becomes louder.
+
+You realize you can use it to weaken the creature's movements.
+
+[[Use the pocket watch|UseClock]]
+
+<</if>>
+
+/* glass Shard usage */
+
+<<if $hasGlassShard>>
+
+The Glass Shard begins reflecting.
+
+You feel you can use it distract this creature.
+
+[[Use the Glass Shard|UseGlassShard]]
+
+<</if>>
+
+/* ember usage */
+
+<<if $hasEmber && !$emberUsed>>
+
+Suddenly, you feel the Ember glowing.
+
+It's warmth is somehow calling for you.
+
+You realize you could use it to ''permanently'' hasten your movement.
+
+However, doing so would mean losing it forever.
+
+[[Use the Ember|UseEmber]]
+
+<</if>>
+
+[[Keep running|BeginChase]]
+
+/* - - -- - - - - - - - --    ITEMS USAGE IN CONIDTIONS/MONTERS - - -- - - - - - - -- - - - -- -  */
+/* using ember item QTE permnanet time boost */
+:: UseEmber
+
+<<set $hasEmber to false>>
+<<set $emberUsed to true>>
+<<set $qteTimeBonus to 0.75>>
+
+Holding the Ember close to your flame, it is absorbed.
+
+You feel you feel faster.
+
+You feel stronger.
+
+But you feel something important has been lost.
+
+The Ember was used up.
+
+[[Continue running|BeginChase]]
+
+/* using glass shard ends monster chase once */
+::UseGlassShard
+
+<<set $hasGlassShard to false>>
+<<set $glassShardUsed to true>>
+
+You suddenly stop to use the Glass Shard
+
+The creature stops to look at its own reflection
+
+...
+
+It stops moving.
+
+You see this as an opportunity to escape.
+
+The Glass Shard suddenly shatters into pieces.
+
+You feel something important has been lost.
+
+The Glass Shard was used up.
+
+[[Continue|ChaseSuccess]]
+
+:: UseClock
+
+<<set $hasClock to false>>
+<<set $enraged to false>>
+<<set $clockUsed to true>>
+
+You take out the pocket watch.
+
+Its hands start moving backwards.
+
+...
+
+The creature suddenly stops.
+
+Its movements become slower as if time itself had snared it
+
+You realize the creature is no longer Enraged.
+
+The pocket watch stops moving and breaks
+
+You feel something important has been lost.
+
+The pocket watch was used up.
+
+[[Continue running|BeginChase]]
+
+
+/*-- -- - - - -- - - - - - - -- - -  chase initalization - --  - - -- - - - - -- --  */
+::BeginChase
+
+/* reset QTE progress; progressing difficulty */
+<<set $qteHits to 0>>
+<<set $previousQtePosition to 0>>
+
+<<if $loop < 15>>
+    <<set $qteRequired to 3>>
+    <<set $qteDelay to 2.5>>
+    <<set $qteSizeClass to "qte-large">>
+<<elseif $loop < 25 >>
+    <<set $qteRequired to 4>>
+    <<set $qteDelay to 2.2>>
+    <<set $qteSizeClass to "qte-medium">>
+<<else>>
+    <<set $qteRequired to 5>>
+    <<set $qteDelay to 1.8>>
+    <<set $qteSizeClass to "qte-small">>
+<</if>>
+
+/* Enraged creatre */
+<<if $enraged>>
+    <<set $qteRequired to $qteRequired + 1>>
+    <<set $qteDelay to $qteDelay - 0.5>>
+<</if>>
+
+/*  Ember item use */
+
+<<set $qteDelay to $qteDelay + $qteTimeBonus>>
+
+You continue running.
+
+The creature is getting closer.
+
+[[Keep running|ClickQTE]]
+
+:: ChaseSuccess
+
+<<if $frenzyActive>>
+    <<if $frenzyStage == 1>>
+
+        It seems the creature is slowly falling behind.
+
+        [[Continue|FrenzySecondMonster]]
+
+    <<else>>
+
+        <<set $frenzyActive to false>>
+        <<set $frenzyStage to 0>>
+        <<set $flame to $flame + 10>>
+
+        You outmaneuver the second creature.
+
+        As the flame grows brighter yet brighter,
+        
+        It is finally within reach.
+
+        You quickly absorb the flame, and dart away into the Labyrinth
+
+        Your flame grows significantly brighter.
+
+        ''You gained 10 Flame.''
+
+        You feel as if you have more time to find a soultion in a Labyrinth.
+
+        [[Continue|LoopEnd]]
+
+    <</if>>
+
+<<else>>
+
+    You manage to escape as the noise of its footsteps fade away.
+
+    Yet you find yourself still wandering through the Labyrinth.
+
+    Your flame still continues to dwindle.
+
+    [[Continue|LoopEnd]]
+
+<</if>>
+
+:: ChaseFailure
+
+<<if $enraged && !$frenzyActive>>
+
+    <<set $flame to Math.max(0, $flame - 4)>>
+
+    The creature catches up to you.
+
+    For a moment, the pain was unbearable.
+
+    You still remain however, but your flame heavily weakens.
+
+    ''You lost 4 Flame''
+
+<<elseif !$frenzyActive>>
+
+    <<set $flame to Math.max(0, $flame - 2)>>
+
+    The creature catches up to you.
+
+    For a moment, the pain was unbearable.
+
+    You still remain however, but your flame weakens.
+
+    ''You lost 2 Flame''
+
+<</if>>
+
+<<if $frenzyActive>>
+    <<set $frenzyActive to false>>
+    <<set $frenzyStage to 0>>
+    <<set $flame to Math.max(0, $flame - 2)>>
+
+    As the creature catches up to you,
+
+    You realized you failed to claim the flame you sought to absorb
+
+    Your attempt has failed.
+
+    The creature catches up to you.
+
+    For a moment, the pain was unbearable.
+
+    You still remain however, but your flame weakens.
+
+    ''You lost 2 Flame''
+
+<</if>>
+
+[[Continue|LoopEnd]]
+
+/* -  - -  - - -  - - QTE minigame - - -- ---- - -  -  --  */
+
+:: ClickQTE
+
+/* random position for QTE button */
+<<set $qtePosition to random(1, 4)>>
+
+/* identical positions prevention */
+<<if $qtePosition == $previousQtePosition>>
+    <<set $qtePosition to ($qtePosition % 4) + 1>>
+<</if>>
+
+<<set $previousQtePosition to $qtePosition>>
+
+The creature is getting closer...
+
+Click the button before the creature catches up to you!
+
+<div class="qte-arena">
+
+    <div @class="'qte-target qte-position-' + $qtePosition + ' ' + $qteSizeClass">
+
+        <<button "CLICK">>
+
+            <<set $qteHits to $qteHits + 1>>
+
+            <<if $qteHits >= $qteRequired>>
+
+                <<goto "ChaseSuccess">>
+
+            <<else>>
+
+                <<goto "ClickQTE">>
+
+            <</if>>
+
+        <</button>>
+
+    </div>
+
+</div>
+
+<<set _qteDelayText to $qteDelay + "s">>
+
+<<timed _qteDelayText>>
+    <<goto "ChaseFailure">>
+<</timed>>
+
+/* - - - - - - --  - - - - - - -- - - - - - Chamber Enter - - - - -- - - - - - - - - --  - -- - - - - - */
+:: Chamber
+
+<<include "LoopStart">>
+
+You find yourself in an abandoned chamber
+
+An old fireplace sits in the center, containg a gray but glowing ember.
+
+Despite everything around it having turned to ash, it remains intact.
+
+You feel uneasy.
+
+<<if $emberCollected is false>>
+
+    [[Collect the ember|TakeEmber]]
+
+<<else>>
+
+    You have already collected the ember.
+
+<</if>>
+
+[[Leave the chamber|LoopEnd]]
+
+/* - - - - - - Chamber Item: Ember - - - - - - */
+:: TakeEmber
+
+<<set $hasEmber to true>>
+<<set $emberCollected to true>>
+
+Despite your fear, you collect the ember.
+
+Perhaps it will be of great use.
+
+[[Continue|LoopEnd]]
+
+/* - - - - - - Reflections Enter - - - - - - */
+:: Reflections
+<<include "LoopStart">>
+
+You enter a room full of mirrors.
+
+Most of them are shattered.
+
+In one of the shattered mirrors, for a brief moment, you thought saw another flame reignite somewhere else on your body.
+
+One mirror somehow remained intact.
+
+You noticed a singular glass shard underneath it.
+
+You feel something unusual coming from it.
+
+<<if $glassShardCollected is false>>
+
+    [[Collect the Glass Shard|TakeGlassShard]]
+
+<<else>>
+
+    You already collected the Glass Shard.
+
+<</if>>
+
+[[Leave the chamber|LoopEnd]]
+
+/* - - - - - - Reflections Item Glass Shard - - - - - - */
+
+:: TakeGlassShard
+
+<<set $hasGlassShard to true>>
+<<set $glassShardCollected to true>>
+
+You pick up the Glass Shard.
+
+You stared into your reflection.
+
+You thought you a memory of a pleasant time.
+
+Perhaps it will be of great use.
+
+[[Continue|LoopEnd]]
+
+/* - - - - - - Ticking Enter - - - - - - */
+:: Ticking
+<<include "LoopStart">>
+
+You enter what seems to be a large clock tower.
+
+All you can hear are the ticking of numerous clocks.
+
+How much time has gone past?
+
+How much time has been wasted wandering this endless world?
+
+How much time has been meaningfully spent? Do you feel different?
+
+You wonder when your flame will expire, until you notice a pocket watch suddenly falls on the ground.
+
+It feels like it is important.
+
+<<if $clockCollected is false>>
+
+    [[Collect the pocket watch|TakeClock]]
+
+<<else>>
+
+    You already collected the pocket watch.
+
+<</if>>
+
+[[Leave the tower|LoopEnd]]
+
+/* - - - - - - Tickings Item: Pocket watch/Clock - - - - - - */
+:: TakeClock
+
+<<set $hasClock to true>>
+<<set $clockCollected to true>>
+
+You collect the pocket watch.
+
+Its hands begin moving backwards.
+
+For a brief moment, you feel as though time itself has stopped, and the dust in the room was removed.
+
+Perhaps it will be of great use.
+
+[[Continue|LoopEnd]]
+
+
+/* - - - -- - - - - - - - -- -  -- Forgotten Room; Igniter - -- - -  -- - -  - -- */
+:: ForgottenRoom
+
+<<include "LoopStart">>
+
+You enter a room that... feels forsaken?
+
+Dust covers everything.
+
+Tools are scattered across the room.
+
+It feels like something important could be here.
+
+As you search the room, you stumble upon an object of interest.
+
+An Igniter.
+
+It was designed to reignite something that has gone out.
+
+<<if !$igniterCollected>>
+
+    [[Collect the Igniter|TakeIgniter]]
+
+<<else>>
+
+    You have already collected it.
+
+<</if>>
+
+[[Leave the workshop|LoopEnd]]
+
+/* - -- - - - -- - - forgotten room item: ingiter  - -- - -- - -- - - - - - */
+
+:: TakeIgniter
+
+<<set $hasIgniter to true>>
+<<set $igniterCollected to true>>
+
+You pick up the Igniter.
+
+It feels warm.
+
+Perhaps this is your solution.
+
+It feels clear what you should do next, at least that's what you believe.
+
+When the time is right, you should be able to use it.
+
+[[Continue|LoopEnd]]
+
+
+/* - - -- - - -- - - -- - - - - -- - - Hollowed Room - -- - - -- - - -- - - - - - - -- */
+:: HollowedRoom
+<<include "LoopStart">>
+<<if $bodyItemCount <= 3>>
+<img src="media/thehollowed.png" alt="Body">
+<</if>>
+<<if $bodyItemCount == 4>>
+<img src="media/newflamebody.png" alt="Fufilled">
+<</if>>
+<<set $hasVisitedBody to true>>
+You enter a dusty and dull-colored space, with seemingly a large body leaning against the wall.
+
+You cannot tell if they are alive or dead, but you can somehow tell they feel sad.
+
+<<include "BodyStatus">>
+
+Their hand reaches towards you.
+
+It yearns for something. This feels important.
+
+Will you give them something? Perhaps it wants to remember something.
+
+<<if $hasEmber>>
+    [[Give the Ember|GiveBodyEmber]]
+<</if>>
+
+<<if $hasGlassShard>>
+    [[Give the Glass Shard|GiveBodyGlassShard]]
+<</if>>
+
+<<if $hasClock>>
+    [[Give the pocket watch|GiveBodyClock]]
+<</if>>
+
+<<if $hasIgniter>>
+    [[Give the Igniter|GiveBodyIgniter]]
+<</if>>
+
+<<if !$hasEmber && !$hasGlassShard && !$hasClock && !$hasIgniter>>
+
+    You have nothing to offer.
+
+<</if>>
+
+[[Leave the room|LoopEnd]]
+
+/*  -- -- - - - -- Body status dialogue  - -- -- -  - - -- */
+:: BodyStatus
+
+<<if $bodyItemCount == 0>>
+There is a faint flame that barely illuminates the inside of their body.
+
+<<elseif $bodyItemCount == 1>>
+Their flame appears slightly brighter than before.
+
+<<elseif $bodyItemCount == 2>>
+A warm glow begins to illuminate the room.
+
+<<elseif $bodyItemCount == 3>>
+Their entire body is almost illuminated.
+
+<<else>>
+A very bright flame shines throughout their body.
+
+They almost look alive.
+<</if>>
+
+
+/* - - - - - - Give Ember - - - - - - */
+:: GiveBodyEmber
+
+<<set $hasEmber to false>>
+<<set $bodyHasEmber to true>>
+
+<<set $bodyItemCount to $bodyItemCount + 1>>
+<<set $warmth to $warmth + 1>>
+
+<<set $bodyHelped to true>>
+
+You place the Ember on top of their hand.
+
+It slowly folds its fingers where the Ember was placed.
+
+It holds onto the Ember, tightly, as their face seemingly resembles a smile.
+
+The Ember is absorbed.
+
+The flame inside its body grows brighter.
+
+For a brief moment, you feel unqiue warmth
+
+Not from your flame, but from somehwere else.
+
+''You gained 1 Warmth''
+
+You feel better.
+<<if $bodyItemCount == 4>>
+It seems the body no longer needs anything else.
+
+You have given everything you can to satisfy it.
+
+And maybe, somehow, it was enough to satisfy yourself.
+<</if>>
+
+[[Leave the room|LoopEnd]]
+
+/* - - - - - - Give Glass Shard  - - - - - - */
+:: GiveBodyGlassShard
+
+<<set $hasGlassShard to false>>
+<<set $bodyHasGlassShard to true>>
+
+<<set $bodyItemCount to $bodyItemCount + 1>>
+<<set $warmth to $warmth + 1>>
+
+<<set $bodyHelped to true>>
+
+You place the Glass Shard on top of their hand.
+
+Its head falls down, glaring at the shard.
+
+The body begins to twitch as its flame glows brighter.
+
+What did they see in themselves?
+
+The Glass Shard is absorbed.
+
+For a brief moment, you feel unqiue warmth
+
+Not from your flame, but from somehwere else.
+
+''You gained 1 Warmth''
+
+You feel better.
+<<if $bodyItemCount == 4>>
+It seems the body no longer needs anything else.
+
+You have given everything you can to satisfy it.
+
+And maybe, somehow, it was enough to satisfy yourself.
+<</if>>
+
+[[Leave the room|LoopEnd]]
+
+/* - - - - - - Give Clock - - - - - - */
+:: GiveBodyClock
+
+<<set $hasClock to false>>
+<<set $bodyHasClock to true>>
+
+<<set $bodyItemCount to $bodyItemCount + 1>>
+<<set $warmth to $warmth + 1>>
+
+<<set $bodyHelped to true>>
+
+You place the pocket watch on top of their hand.
+
+The ticking of the pocket watch begins to synchronize with the flame inside its body.
+
+As it ticks, the flame grows brighter, until it suddenly stops.
+
+A tear falls from the body's face.
+
+Did they remember something?
+
+The pocket watch was absorbed.
+
+For a brief moment, you feel unqiue warmth
+
+Not from your flame, but from somehwere else.
+
+''You gained 1 Warmth''
+
+You feel better.
+<<if $bodyItemCount == 4>>
+It seems the body no longer needs anything else.
+
+You have given everything you can to satisfy it.
+
+And maybe, somehow, it was enough to satisfy yourself.
+<</if>>
+
+[[Leave the room|LoopEnd]]
+
+/* - - - - - - Give Igniter/Ending Check  - - - - - - */
+:: GiveBodyIgniter
+
+<<set $hasIgniter to false>>
+<<set $bodyHasIgniter to true>>
+
+<<set $bodyItemCount to $bodyItemCount + 1>>
+<<set $warmth to $warmth + 1>>
+
+<<set $bodyHelped to true>>
+
+You hesitantly place the Igniter on top of their hand.
+
+Nothing happens, not until the body looks up at you.
+
+It looks confused, yet glad.
+
+You feel conflicted, but somehow at ease.
+
+The Igniter was absorbed.
+
+A chance at another life, yet you gave it to another.
+
+You do not feel regretful.
+
+You feel better.
+
+You feel this decision meant everything to the body.
+
+''You gained 1 Warmth''
+
+<<if $bodyItemCount == 4>>
+It seems the body no longer needs anything else.
+
+You have given everything you can to satisfy it.
+
+And maybe, somehow, it was enough to satisfy yourself.
+<</if>>
+
+[[Leave the room|LoopEnd]]
+
+
+/* - - -   --  - - - - - - - - - - - -- Loop end; after each room is concluded - - -- -  -- -  - -- - - - - -- -  - - */
+:: LoopEnd
+<<set $enraged to false>>
+<<set $rageTriggeredthisLoop to false>>
+
+<<if $flame <= 0>>
+    You feel your flame wither away.
+
+    [[Continue|EndingCheck]]
+/*  -- - - -  monster encounter chance: guaranteed encounter at loop 3; higher chance of encountering throughout the game// guaranteed events - - - - - -- - - - - - - */
+<<elseif !$chaseOccurredThisLoop && (($loop == 3) || ($loop >= 4 && $loop < 15 && random(1, 4) == 1)|| ($loop >= 15 && $loop < 45 && random(1, 3) == 1) || ($loop >= 45 && random(1, 2) == 1))>> 
+    <<set $chaseOccurredThisLoop to true>>
+
+    You hear footsteps approaching.
+
+    Something is running towards you.
+
+    [[RUN|MonsterChase]]
+
+<<elseif $loop >= 13 && !$beaconEncountered>>
+
+    <<set $beaconEncountered to true>>
+
+    You notice a strange light ahead.
+
+    It covers the Labyrinth in a light brighter than your flame
+
+    Could this be the solution?
+
+    [[Investigate|FadingBeacon]]
+
+<<elseif $loop >= 34 && !$gateEncountered>>
+
+    <<set $gateEncountered to true>>
+
+    You hear a strange sound in the Labyrinth.
+
+    Could this be the solution?
+
+    [[Investigate|BrokenGate]]
+
+<<elseif $loop >= 50 && !$monsterfrenzyEncountered>>
+
+    <<set $monsterfrenzyEncountered to true>>
+
+    You see a bright flame emit from one of the corridors.
+
+    Could this be the solution?
+
+    [[Investigate|MonsterFrenzy]]
+
+<<else>>
+
+    [[Return to the crossroads|Crossroads]]
+
+<</if>>
+
+
+/*   -- - -- - - -- - - endings; based on warmth and items given to body -- - - -- - - --- - -  - -  - -   */
+
+:: EndingCheck
+
+As your flame slowly fades away
+
+You realize your journey is slowly coming to an end.
+
+...
+
+<<if $hasIgniter>>
+
+    You possess the Igniter
+
+    It can restore your flame.
+
+    Do you want to use it?
+
+    [[Use the Igniter|UseIgniter]]
+
+    [[Do not use the Igniter|FinalOutcome]]
+
+<<else>>
+
+    You have nothing restore your flame.
+
+    [[Lie Down|FinalOutcome]]
+
+<</if>>
+
+:: UseIgniter
+
+<<set $hasIgniter to false>>
+<<set $igniterUsed to true>>
+
+...
+
+You activite the Igniter
+
+A small spark appears.
+
+You feel hopeful, yet hollow.
+
+You feel you missed something important
+
+Something that maybe could have made you feel whole
+
+It does not matter now
+
+Raising the active Ingiter to your fading flame
+
+You attempt to rekindle your flame
+
+...
+
+But nothing happens
+
+You try again and again,
+
+But nothing happens
+
+It has to work, it has to
+
+But nothing happens
+
+...
+
+Perhaps the Igniter was never a solution.
+
+[[Continue|FinalOutcome]]
+
+:: FinalOutcome
+
+/* Use Igniter Ending; Ending of Wasted Purpose */
+<<if $igniterUsed>>
+
+    <<if $warmth >= 4>>
+    <img src="media/noflame" alt="The End">
+    You look at the Igniter one final time.
+
+    You feel like you were so close to achieveing something great
+
+    But the time for that is over
+
+    Perhaps the Igniter was never what you needed.
+
+    Maybe, just maybe, someone else needed it more.
+
+    ...
+    <<if $hasVisitedBody is true>>
+    You thought about the body before fading away
+
+    Didn't they want something?
+    <</if>>
+
+    ''Igniter Ending: Ending of Potental Purpose''
+
+    <<else>>
+    <img src="media/noflame" alt="The End">
+    You feel terrible.
+
+    Maybe there was something else you could have done to change this outcome
+
+    Maybe there was a solution, but you cannot say for sure.
+
+    It is too late now anyway.
+
+    You look at the Igniter one final time.
+
+    You feel digusted
+
+    What were you supposed to do?
+
+    Let fate take you?
+
+    ...
+    <<if $hasVisitedBody is true>>
+    You thought about the body before fading away
+
+    Didn't they want something?
+    <</if>>
+
+    ''Igniter Ending: Ending of Wasted Purpose''
+
+    <</if>>
+
+<<else>>
+
+    /* Best Ending; Ending of Hope */
+    <<if $bodyItemCount == 4 && $warmth >= 8>>
+    <img src="media/newflame" alt="The End">
+    You remember the body.
+
+    The faint flame within it had grown brighter with every item you offered.
+
+    You gave away everything that could have made your own journey easier.
+
+    Those decisions helped restore something else, something you believed was more significant than surviving.
+
+    ...
+
+    Even though your time runs out as the flame withers away
+
+    Those offerings alone made you feel satisfied with your journey
+
+    In your last moments, you feel a great warmth.
+
+    ...
+
+    It was peaceful.
+
+    You were glad you could give someone else hope.
+
+    ''Best Ending: Ending of Hope''
+
+    /* Good Ending; Ending of Partial Hope */
+    <<elseif $warmth >= 4 && $bodyItemCount == 4>>
+    <img src="media/newflame" alt="The End">
+    You remember the body.
+
+    The faint flame within it had grown brighter with every item you offered.
+
+    Those decisions helped restore something else, something you believed was more significant than surviving.
+
+    ...
+
+    Even though your time runs out as the flame withers away
+
+    Those offerings alone made you feel mpstly satisfied with your journey
+
+    In your last moments, you feel warmth.
+
+    ...
+
+    It felt great.
+
+    You were glad you could give someone else hope.
+
+    ...
+
+    Was there more of that hope you could have granted?
+
+    ''Good Ending: Ending of Partial Hope''
+
+    /* Good Ending; Ending of Comfort */
+    <<elseif $warmth >= 4 && $bodyItemCount >= 2>>
+    <img src="media/newflame" alt="The End">
+    You remember the body.
+
+    The one that sought for the items you collected throughout your journey
+
+    Although you could not give it everything
+
+    your decisions helped restore part of its light.
+
+    ...
+
+    Even though your time runs out as the flame withers away
+
+    You feel that your decisions were meaningful
+
+    You could not understand why you feel this way
+
+    But maybe, just maybe, your offerings made you feel important somehow
+
+    Important to someone else
+
+    That feeling alone made you feel satisfied
+
+    In your last moments, you felt warmth.
+
+    ...
+
+    It was nice.
+
+    ''Good Ending: Ending of Comfort''
+
+    /* Incomplete ending; Ending of Potential */
+    <<elseif $warmth >= 4>>
+    <img src="media/noflame" alt="The End">
+    You remember your journey throughout the Labyrinth
+
+    You spent all of your journey searching for a way to preserve your flame.
+
+    But to no avail.
+
+    ...
+
+    Although the warmth inside your body felt nice,
+
+    You felt there you could have done something more to help grow that feeling.
+
+    It does not matter now
+
+    All you can do is accept your fate.
+
+    ...
+    <<if $hasVisitedBody is true>>
+    You thought about the body before fading away
+
+    Didn't they want something?
+    <</if>>
+
+    ''Incomplete ending: Ending of Potential''
+
+    /* Incomplete ending; Ending of Emptiness */
+    <<else>>
+    <img src="media/noflame" alt="The End">
+    You remember your journey throughout the Labyrinth
+
+    You spent all of your journey searching for a way to preserve your flame.
+
+    But to no avail.
+
+    ...
+
+    You wonder whether there was something more you could have done.
+
+    Well, it does not matter now
+
+    All you can do is accept your fate.
+
+    You feel sad.
+
+    ...
+    <<if $hasVisitedBody is true>>
+    You thought about the body before fading away
+
+    Didn't they want something?
+    <</if>>
+
+    ''Incomplete ending: Ending of Emptiness''
+
+    <</if>>
+
+<</if>>
+
+Loops completed: $loop
+
+Warmth accumulated: $warmth
+
+<<if $hasVisitedBody is true>>
+Items given to the Hollowed Body: $bodyItemCount / 4
+<</if>>
+
